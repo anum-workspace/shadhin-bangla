@@ -150,3 +150,14 @@ The installer payload is written to `build/installer/`. It contains the
 canonical preseed, manual partition recipe, GRUB boot definitions, optional
 installer configuration, and simple-cdd profile. The default preseed does not
 choose or erase a disk.
+
+## Apply and test Phase 7 ISO assembly
+
+```bash
+make iso
+make test
+```
+
+`make iso` downloads a pinned Debian 12.11.0 amd64 netinst image, verifies its
+SHA-256 checksum, extracts it, injects `installer/preseed/preseed.cfg`, rebuilds
+the ISO for BIOS and UEFI, and writes artifacts to `output/`.

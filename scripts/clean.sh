@@ -31,6 +31,8 @@ rm -f -- "$BUILD_DIR/branding-build-report.txt"
 rm -f -- "$BUILD_DIR/firefox-policies.json"
 rm -f -- "$BUILD_DIR/.installer-phase6-ready"
 rm -rf -- "$BUILD_DIR/installer"
+rm -f -- "$BUILD_DIR/.iso-phase7-ready"
+rm -rf -- "$BUILD_DIR/iso"
 
 if [[ -d "$OUTPUT_DIR" ]]; then
   find "$OUTPUT_DIR" -mindepth 1 -maxdepth 1 \

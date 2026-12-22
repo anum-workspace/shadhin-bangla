@@ -35,6 +35,10 @@ default preseed, ext4 partition guidance, EFI and BIOS GRUB boot definitions,
 a normal-user policy, and a simple-cdd profile. It does not perform or claim
 any destructive disk operation.
 
+Phase 7 assembles a pinned Debian 12.11.0 amd64 netinst ISO, adds the Shadhin
+preseed and boot entries, and writes hybrid BIOS/UEFI output plus SHA-256,
+SHA-512, and build-report files.
+
 ## Requirements
 
 - Debian 12 Bookworm on an amd64 build host
