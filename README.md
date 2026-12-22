@@ -90,6 +90,20 @@ make usb-write DEVICE=/dev/sdX
 Replace `/dev/sdX` with the verified removable whole-disk device. Writing
 erases its existing contents.
 
+Boot the installer ISO interactively in QEMU without writing to a disk:
+
+```bash
+make run
+make run BOOT_MODE=uefi
+make run BOOT_MODE=bios MEMORY=4096
+```
+
+The run target verifies the ISO checksum first. Install `qemu-system-x86` on
+the host, and install `ovmf` as well for UEFI mode.
+It creates and attaches a persistent sparse qcow2 installer disk, configured
+by `QEMU_DISK_SIZE_GB` in `config/build.conf` (32 GB by default). This is a
+virtual disk file under `build/qemu/`, not a physical host drive.
+
 `make build` performs the complete Phase 1 build preparation. Later phases will
 continue the orchestration through root filesystem, desktop, installer, and ISO
 assembly.

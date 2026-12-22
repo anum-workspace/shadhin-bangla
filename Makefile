@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-.PHONY: help deps download configure rootfs system desktop branding installer iso test verify checksums release usb-list usb-dry-run usb-write clean build
+.PHONY: help deps download configure rootfs system desktop branding installer iso run test verify checksums release usb-list usb-dry-run usb-write clean build
 
 help:
 	@printf '%s\n' \
@@ -13,6 +13,8 @@ help:
 	  '  make branding    Install Firefox ESR and Shadhin branding' \
 	  '  make installer   Build Debian Installer customization payload' \
 	  '  make iso         Assemble the BIOS/UEFI install ISO' \
+	  '  make run         Boot the ISO interactively in QEMU' \
+	  '                   Set BOOT_MODE=uefi for UEFI boot' \
 	  '  make test        Run available validation tests' \
 	  '  make verify      Run static Phase 1 verification' \
 	  '  make checksums   Regenerate ISO checksum manifests' \
@@ -49,6 +51,11 @@ installer:
 
 iso:
 	./scripts/run-in-podman.sh ./scripts/build-iso.sh
+
+BOOT_MODE ?= bios
+MEMORY ?= 2048
+run:
+	./scripts/run-iso.sh "$(BOOT_MODE)" "$(MEMORY)"
 
 test:
 	./scripts/run-tests.sh

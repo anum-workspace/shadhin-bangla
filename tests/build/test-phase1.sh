@@ -43,6 +43,8 @@ check "Firefox ESR is selected" grep -qx 'firefox-esr' "$REPO_ROOT/packages/brow
 check "branding logo exists" test -f "$REPO_ROOT/branding/logo/shadhin-bangla-os.svg"
 check "branding wallpaper exists" test -f "$REPO_ROOT/branding/wallpaper/shadhin-bangla-os.svg"
 check "installer target setup script exists" test -f "$REPO_ROOT/installer/scripts/configure-target.sh"
+check "QEMU ISO runner exists" test -x "$REPO_ROOT/scripts/run-iso.sh"
+check "QEMU installer disk is configurable" grep -qx 'QEMU_DISK_SIZE_GB="32"' "$REPO_ROOT/config/build.conf"
 
 for script in "$REPO_ROOT"/scripts/*.sh; do
   check "Bash syntax: $(basename "$script")" bash -n "$script"

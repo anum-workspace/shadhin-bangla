@@ -175,3 +175,21 @@ report at `build/test-report.txt`. Tests identify runtime stages that have not
 been built as skipped rather than treating those skips as successful checks.
 `make checksums` regenerates and verifies ISO SHA-256/SHA-512 manifests and the
 release `output/SHA256SUMS` manifest.
+
+## Run the installer ISO
+
+```bash
+make run
+make run BOOT_MODE=uefi
+make run BOOT_MODE=bios MEMORY=4096
+```
+
+The QEMU run target verifies the ISO checksum and starts the installer
+interactively with a persistent qcow2 virtual target disk attached as virtio
+storage. The default disk capacity is 32 GB and is controlled by
+`QEMU_DISK_SIZE_GB` in `config/build.conf`; increasing the value grows an
+existing image but never shrinks it. The disk file lives under `build/qemu/`.
+No physical host drive is exposed to QEMU. The host needs `qemu-system-x86`
+and `qemu-utils`; UEFI mode also needs OVMF firmware (`ovmf` on Debian/Ubuntu).
+To reset the virtual installer disk, remove the generated qcow2 file after
+closing QEMU.

@@ -46,9 +46,15 @@ check "ISO tree contains project wallpaper" test -f "$BUILD_DIR/iso/tree/shadhin
 check "ISO tree contains EFI boot image" test -f "$BUILD_DIR/iso/tree/boot/grub/efi.img"
 check "ISO tree contains isolinux boot file" test -f "$BUILD_DIR/iso/tree/isolinux/isolinux.bin"
 
-if command -v qemu-system-x86_64 >/dev/null 2>&1; then
+if command -v qemu-system-x86_64 >/dev/null 2>&1 &&
+  command -v qemu-img >/dev/null 2>&1; then
   mkdir -p "$BUILD_DIR/test-results"
   bios_log="$BUILD_DIR/test-results/qemu-bios.log"
+  smoke_disk="$BUILD_DIR/test-results/qemu-smoke-disk.qcow2"
+  qemu-img create -f qcow2 "$smoke_disk" 8G >/dev/null
+  trap 'rm -f -- "$smoke_disk"' EXIT
+  check "QEMU test target disk created" test -s "$smoke_disk"
+  check "QEMU test target disk uses qcow2" bash -c 'qemu-img info "$1" | grep -q "file format: qcow2"' _ "$smoke_disk"
   log "Running an available 20-second QEMU BIOS boot smoke test..."
   if timeout 20s qemu-system-x86_64 \
     -machine accel=kvm:tcg \
@@ -56,6 +62,7 @@ if command -v qemu-system-x86_64 >/dev/null 2>&1; then
     -no-reboot \
     -nographic \
     -cdrom "$iso" \
+    -drive "file=$smoke_disk,if=virtio,format=qcow2" \
     -boot d >"$bios_log" 2>&1; then
     printf 'PASS: QEMU ISO boot command exited successfully\n'
   else
@@ -102,6 +109,7 @@ if command -v qemu-system-x86_64 >/dev/null 2>&1; then
       -drive if=pflash,format=raw,unit=0,readonly=on,file="$ovmf_code" \
       -drive if=pflash,format=raw,unit=1,file="$uefi_vars_copy" \
       -cdrom "$iso" \
+      -drive "file=$smoke_disk,if=virtio,format=qcow2" \
       -boot d >"$uefi_log" 2>&1; then
       printf 'PASS: QEMU UEFI ISO boot command exited successfully\n'
     else
@@ -117,8 +125,10 @@ if command -v qemu-system-x86_64 >/dev/null 2>&1; then
   else
     log "SKIP: QEMU UEFI boot test - OVMF firmware is unavailable."
   fi
+  rm -f -- "$smoke_disk"
+  trap - EXIT
 else
-  log "SKIP: QEMU boot smoke test - qemu-system-x86_64 is unavailable."
+  log "SKIP: QEMU boot smoke test - qemu-system-x86_64 or qemu-img is unavailable."
 fi
 
 ((fail == 0)) || die "One or more ISO tests failed."
