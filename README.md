@@ -38,6 +38,10 @@ applied, and GRUB branding fragments are generated.
 - At least 25 GB free disk space
 - 8 GB RAM or more recommended
 
+You may run Ubuntu or another amd64 Linux host: root filesystem, system,
+desktop, and branding commands are executed in a privileged Debian 12 Podman
+container configured in `config/build.conf`. Install Podman on the host first.
+
 ## Quick start
 
 ```bash

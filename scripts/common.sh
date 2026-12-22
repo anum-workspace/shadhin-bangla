@@ -48,6 +48,15 @@ validate_host() {
   [[ "$(uname -m)" == "x86_64" || "$(uname -m)" == "amd64" ]] ||
     die "Unsupported host architecture: $(uname -m). Shadhin Bangla OS currently requires amd64."
 
+  if [[ "${SHADHIN_IN_PODMAN:-0}" == "1" ]]; then
+    [[ -r /etc/os-release ]] || die "Cannot read /etc/os-release in the build container."
+    # shellcheck disable=SC1091
+    source /etc/os-release
+    [[ "${ID:-}" == "debian" && "${VERSION_ID:-}" == "12" ]] ||
+      die "Build container is not Debian 12 Bookworm."
+    return
+  fi
+
   [[ -r /etc/os-release ]] || die "Cannot read /etc/os-release."
   # shellcheck disable=SC1091
   source /etc/os-release

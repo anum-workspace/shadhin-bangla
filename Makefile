@@ -28,16 +28,16 @@ configure:
 	./scripts/configure.sh
 
 rootfs:
-	./scripts/build-rootfs.sh
+	./scripts/run-in-podman.sh ./scripts/build-rootfs.sh
 
 system:
-	./scripts/configure-system.sh
+	./scripts/run-in-podman.sh ./scripts/configure-system.sh
 
 desktop:
-	./scripts/build-desktop.sh
+	./scripts/run-in-podman.sh ./scripts/build-desktop.sh
 
 branding:
-	./scripts/build-branding.sh
+	./scripts/run-in-podman.sh ./scripts/build-branding.sh
 
 installer:
 	@printf '%s\n' 'Phase 6 not implemented. Run make configure to validate Phase 1.' >&2
@@ -61,4 +61,4 @@ clean:
 	./scripts/clean.sh
 
 build:
-	./scripts/build.sh
+	./scripts/run-in-podman.sh ./scripts/build.sh

@@ -1,5 +1,23 @@
 # Build Guide
 
+## Podman build runtime
+
+The build host may be Ubuntu or Debian. Real rootfs, system, desktop, and
+branding phases run automatically in the Debian 12 Podman image:
+
+```bash
+podman --version
+make rootfs
+make system
+make desktop
+make branding
+make build
+```
+
+The container is privileged and mounts this repository at `/workspace`. It
+installs the build tools inside the container and leaves generated files in
+the repository's `build/` and `output/` directories.
+
 ## Supported build host
 
 Use amd64 Debian 12 Bookworm. Building on another distribution or architecture
