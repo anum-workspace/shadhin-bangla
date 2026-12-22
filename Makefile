@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-.PHONY: help deps download configure rootfs system desktop installer iso test verify clean build
+.PHONY: help deps download configure rootfs system desktop branding installer iso test verify clean build
 
 help:
 	@printf '%s\n' \
@@ -10,6 +10,7 @@ help:
 	  '  make rootfs      Build the Debian 12 minimal root filesystem' \
 	  '  make system      Apply base system, networking, and boot configuration' \
 	  '  make desktop     Install and configure XFCE4 desktop' \
+	  '  make branding    Install Firefox ESR and Shadhin branding' \
 	  '  make installer   Phase 6 target (not yet implemented)' \
 	  '  make iso         Phase 7 target (not yet implemented)' \
 	  '  make test        Run available validation tests' \
@@ -35,6 +36,9 @@ system:
 desktop:
 	./scripts/build-desktop.sh
 
+branding:
+	./scripts/build-branding.sh
+
 installer:
 	@printf '%s\n' 'Phase 6 not implemented. Run make configure to validate Phase 1.' >&2
 	@exit 2
@@ -48,6 +52,7 @@ test:
 	./scripts/test-rootfs.sh
 	./scripts/test-system.sh
 	./scripts/test-desktop.sh
+	./scripts/test-branding.sh
 
 verify:
 	./scripts/verify.sh

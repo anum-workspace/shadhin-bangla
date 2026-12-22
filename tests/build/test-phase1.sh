@@ -38,6 +38,10 @@ check "desktop configuration exists" test -f "$REPO_ROOT/config/desktop.conf"
 check "XFCE panel configuration exists" test -f "$REPO_ROOT/desktop/xfce/panel/xfce4-panel.xml"
 check "XFCE window manager configuration exists" test -f "$REPO_ROOT/desktop/xfce/window-manager/xfwm4.xml"
 check "desktop settings helper exists" test -f "$REPO_ROOT/scripts/apply-desktop-settings.sh"
+check "Firefox ESR package list exists" test -f "$REPO_ROOT/packages/browser.txt"
+check "Firefox ESR is selected" grep -qx 'firefox-esr' "$REPO_ROOT/packages/browser.txt"
+check "branding logo exists" test -f "$REPO_ROOT/branding/logo/shadhin-bangla-os.svg"
+check "branding wallpaper exists" test -f "$REPO_ROOT/branding/wallpaper/shadhin-bangla-os.svg"
 
 for script in "$REPO_ROOT"/scripts/*.sh; do
   check "Bash syntax: $(basename "$script")" bash -n "$script"

@@ -25,6 +25,11 @@ Phase 4 is implemented: the root filesystem receives XFCE4, Xorg, LightDM, the
 Thunar/Terminal defaults, bottom taskbar XML, system tray, clock, Whisker
 menu, and per-user `/etc/skel` desktop configuration.
 
+Phase 5 is implemented: Firefox ESR is installed through the browser package
+list, target `/etc/os-release` and login banners are branded, XFCE receives a
+project wallpaper, the logo is installed, Firefox enterprise policies are
+applied, and GRUB branding fragments are generated.
+
 ## Requirements
 
 - Debian 12 Bookworm on an amd64 build host

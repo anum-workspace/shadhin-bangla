@@ -1,0 +1,9 @@
+NAME="Shadhin Bangla OS"
+ID=shadhinbangla
+PRETTY_NAME="Shadhin Bangla OS 1.0"
+VERSION="1.0"
+VERSION_ID="1.0"
+VERSION_CODENAME=Shadhin
+HOME_URL="https://github.com/anum-workspace/shadhin-bangla"
+SUPPORT_URL="https://github.com/anum-workspace/shadhin-bangla"
+BUG_REPORT_URL="https://github.com/anum-workspace/shadhin-bangla/issues"

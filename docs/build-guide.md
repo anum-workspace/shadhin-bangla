@@ -107,3 +107,16 @@ make test
 This installs the package list in `packages/desktop.txt` and copies native XFCE
 XFconf XML, LightDM settings, `/etc/skel` desktop shortcuts, and the desktop
 settings helper into the root filesystem.
+
+## Apply and test Phase 5 browser and branding
+
+After the XFCE desktop build:
+
+```bash
+make branding
+make test
+```
+
+`make branding` installs `packages/browser.txt`, adds the SVG wallpaper and
+logo under `/usr/share`, sets target OS identity files, adds Firefox ESR
+desktop integration and privacy policies, and runs `update-grub`.

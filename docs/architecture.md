@@ -46,3 +46,9 @@ Phase 2 creates a minimal root filesystem with debootstrap and package lists.
 Phase 3 applies the base operating-system policy. Configuration is stored as
 source files under `system/` and `config/system.conf`, while privileged rootfs
 changes are performed by `scripts/configure-system.sh`.
+
+## Phase 4 and 5 implementation
+
+Phase 4 installs XFCE4, X11, LightDM, and native XFconf XML defaults.
+Phase 5 installs Firefox ESR and applies project branding to OS identity,
+login banners, wallpaper, icon assets, Firefox policy, and GRUB.

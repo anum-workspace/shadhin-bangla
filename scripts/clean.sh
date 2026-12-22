@@ -26,6 +26,9 @@ rm -f -- "$BUILD_DIR/rootfs-build-report.txt"
 rm -f -- "$BUILD_DIR/system-build-report.txt"
 rm -f -- "$BUILD_DIR/.desktop-phase4-ready"
 rm -f -- "$BUILD_DIR/desktop-build-report.txt"
+rm -f -- "$BUILD_DIR/.branding-phase5-ready"
+rm -f -- "$BUILD_DIR/branding-build-report.txt"
+rm -f -- "$BUILD_DIR/firefox-policies.json"
 
 if [[ -d "$OUTPUT_DIR" ]]; then
   find "$OUTPUT_DIR" -mindepth 1 -maxdepth 1 \

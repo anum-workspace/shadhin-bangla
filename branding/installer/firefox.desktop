@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox ESR
+Name[bn]=ফায়ারফক্স ESR
+Comment=Browse the web
+Exec=firefox-esr %u
+Icon=firefox-esr
+Terminal=false
+Categories=Network;WebBrowser;
