@@ -1,0 +1,2 @@
+# Keep USB storage and removable devices available to desktop users.
+SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="filesystem", ENV{ID_BUS}=="usb", TAG+="uaccess"

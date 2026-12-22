@@ -27,6 +27,7 @@ load_config() {
     config/desktop.conf \
     config/installer.conf \
     config/branding.conf \
+    config/system.conf \
     config/build.conf
   do
     [[ -r "$REPO_ROOT/$file" ]] || die "Missing configuration: $file"
@@ -37,6 +38,8 @@ load_config() {
   export REPO_ROOT DISTRO_NAME DISTRO_ID DISTRO_CODENAME DISTRO_PRETTY DISTRO_VERSION
   export ARCH DEB_ARCH DEBIAN_RELEASE DEBIAN_REPOSITORY DEBIAN_SECURITY_REPOSITORY APT_COMPONENTS
   export BUILD_DIR OUTPUT_DIR CACHE_DIR ROOTFS_DIR ISO_NAME MIN_FREE_DISK_GB
+  export SYSTEM_HOSTNAME SYSTEM_LOCALE SYSTEM_ADDITIONAL_LOCALES
+  export SYSTEM_DEFAULT_LOCALE SYSTEM_TIMEZONE SYSTEM_KEYMAP NETWORK_MANAGER
 }
 
 validate_host() {
@@ -83,5 +86,26 @@ run_as_root() {
   else
     die "This operation requires root privileges, but sudo is unavailable."
   fi
+}
+
+mount_rootfs() {
+  mkdir -p "$ROOTFS_DIR"/{proc,sys,dev,dev/pts}
+  run_as_root mountpoint -q "$ROOTFS_DIR/proc" ||
+    run_as_root mount -t proc proc "$ROOTFS_DIR/proc"
+  run_as_root mountpoint -q "$ROOTFS_DIR/sys" ||
+    run_as_root mount -t sysfs sysfs "$ROOTFS_DIR/sys"
+  if ! run_as_root mountpoint -q "$ROOTFS_DIR/dev"; then
+    run_as_root mount --rbind /dev "$ROOTFS_DIR/dev"
+    run_as_root mount --make-rslave "$ROOTFS_DIR/dev"
+  fi
+  run_as_root mountpoint -q "$ROOTFS_DIR/dev/pts" ||
+    run_as_root mount -t devpts devpts "$ROOTFS_DIR/dev/pts"
+}
+
+unmount_rootfs() {
+  run_as_root umount -l "$ROOTFS_DIR/dev/pts" 2>/dev/null || true
+  run_as_root umount -l "$ROOTFS_DIR/dev" 2>/dev/null || true
+  run_as_root umount -l "$ROOTFS_DIR/proc" 2>/dev/null || true
+  run_as_root umount -l "$ROOTFS_DIR/sys" 2>/dev/null || true
 }
 

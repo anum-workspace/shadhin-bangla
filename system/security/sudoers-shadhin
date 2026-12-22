@@ -1,0 +1,2 @@
+# Members of the sudo group receive administrator privileges.
+%sudo   ALL=(ALL:ALL) ALL

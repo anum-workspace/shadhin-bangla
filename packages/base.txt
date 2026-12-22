@@ -1,6 +1,7 @@
 bash
 systemd
 systemd-sysv
+systemd-resolved
 apt
 dpkg
 sudo

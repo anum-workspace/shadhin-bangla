@@ -39,3 +39,10 @@ Phase 1 provides:
 
 Later phases require a privileged Debian 12 build host and are not represented
 by placeholder ISO artifacts.
+
+## Phase 2 and 3 implementation
+
+Phase 2 creates a minimal root filesystem with debootstrap and package lists.
+Phase 3 applies the base operating-system policy. Configuration is stored as
+source files under `system/` and `config/system.conf`, while privileged rootfs
+changes are performed by `scripts/configure-system.sh`.

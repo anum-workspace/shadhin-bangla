@@ -79,3 +79,18 @@ make clean
 ```
 
 This removes generated files while preserving source and `.gitkeep` files.
+
+## Apply and test Phase 3 system configuration
+
+After `make rootfs` has completed on a Debian 12 build host:
+
+```bash
+make system
+make test
+```
+
+`make system` is rerunnable and applies the settings in `config/system.conf`
+and `system/`. It configures NetworkManager as the default network service,
+enables systemd-sysv, generates locales, sets `Asia/Dhaka` as the default
+timezone, prepares GRUB defaults, creates the USB udev rule, and regenerates
+the initramfs.

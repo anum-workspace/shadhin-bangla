@@ -19,6 +19,11 @@ do
 done
 
 rm -f -- "$BUILD_DIR/shadhin-build.conf"
+rm -f -- "$BUILD_DIR/.system-phase3-ready"
+rm -f -- "$BUILD_DIR/rootfs-packages.txt"
+rm -f -- "$BUILD_DIR/rootfs-packages.sha256"
+rm -f -- "$BUILD_DIR/rootfs-build-report.txt"
+rm -f -- "$BUILD_DIR/system-build-report.txt"
 
 if [[ -d "$OUTPUT_DIR" ]]; then
   find "$OUTPUT_DIR" -mindepth 1 -maxdepth 1 \

@@ -29,6 +29,11 @@ check "XFCE terminal is selected" grep -qx 'xfce4-terminal' "$REPO_ROOT/packages
 check "Thunar is selected" grep -qx 'thunar' "$REPO_ROOT/packages/desktop.txt"
 check "Firefox ESR is selected" grep -qx 'firefox-esr' "$REPO_ROOT/packages/browser.txt"
 check "LibreOffice is excluded" grep -qx 'libreoffice-core' "$REPO_ROOT/packages/excluded.txt"
+check "system configuration exists" test -f "$REPO_ROOT/config/system.conf"
+check "hostname source exists" test -f "$REPO_ROOT/system/hostname/hostname"
+check "NetworkManager source exists" test -f "$REPO_ROOT/system/network/NetworkManager.conf"
+check "sudo policy source exists" test -f "$REPO_ROOT/system/security/sudoers-shadhin"
+check "GRUB defaults source exists" test -f "$REPO_ROOT/system/defaults/grub"
 
 for script in "$REPO_ROOT"/scripts/*.sh; do
   check "Bash syntax: $(basename "$script")" bash -n "$script"

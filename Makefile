@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-.PHONY: help deps download configure rootfs desktop installer iso test verify clean build
+.PHONY: help deps download configure rootfs system desktop installer iso test verify clean build
 
 help:
 	@printf '%s\n' \
@@ -8,6 +8,7 @@ help:
 	  '  make download    Refresh APT metadata and download release metadata' \
 	  '  make configure   Validate configuration and package lists' \
 	  '  make rootfs      Build the Debian 12 minimal root filesystem' \
+	  '  make system      Apply base system, networking, and boot configuration' \
 	  '  make desktop     Phase 5 target (not yet implemented)' \
 	  '  make installer   Phase 6 target (not yet implemented)' \
 	  '  make iso         Phase 7 target (not yet implemented)' \
@@ -28,6 +29,9 @@ configure:
 rootfs:
 	./scripts/build-rootfs.sh
 
+system:
+	./scripts/configure-system.sh
+
 desktop:
 	@printf '%s\n' 'Phase 5 not implemented. Run make configure to validate Phase 1.' >&2
 	@exit 2
@@ -43,6 +47,7 @@ iso:
 test:
 	./tests/build/test-phase1.sh
 	./scripts/test-rootfs.sh
+	./scripts/test-system.sh
 
 verify:
 	./scripts/verify.sh

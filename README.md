@@ -16,6 +16,11 @@ Phase 2 is implemented: a rerunnable debootstrap/chroot pipeline builds the
 minimal Bookworm root filesystem, mounts system pseudo-filesystems for package
 installation, writes a package manifest, and validates rootfs essentials.
 
+Phase 3 is implemented: the root filesystem pipeline applies hostname, locale,
+timezone, NetworkManager, sudo, USB udev, systemd, GRUB defaults, and initramfs
+configuration. Live hardware and ISO testing remain outside the source-only
+environment.
+
 ## Requirements
 
 - Debian 12 Bookworm on an amd64 build host

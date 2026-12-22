@@ -100,6 +100,8 @@ run_as_root chroot "$ROOTFS_DIR" /usr/bin/env \
 run_as_root chroot "$ROOTFS_DIR" /usr/bin/env \
   DEBIAN_FRONTEND=noninteractive apt-get clean
 
+"$SCRIPT_DIR/configure-system.sh"
+
 run_as_root chroot "$ROOTFS_DIR" /usr/bin/dpkg-query \
   -W '-f=${Package}\t${Version}\n' > "$BUILD_DIR/rootfs-packages.txt"
 
