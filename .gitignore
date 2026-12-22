@@ -1,0 +1,30 @@
+# Build products
+/build/*
+!/build/.gitkeep
+/output/*
+!/output/.gitkeep
+
+# Package and download caches
+*.deb
+*.udeb
+*.iso
+*.img
+*.squashfs
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.log
+
+# Privilege and editor files
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local rootfs and chroot state
+build/rootfs/
+build/cache/
+build/installer/
+build/iso/
+.vagrant/
+

@@ -1,0 +1,9 @@
+libreoffice-core
+libreoffice-common
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+gimp
+vlc
+rhythmbox
+games

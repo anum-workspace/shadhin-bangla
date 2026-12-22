@@ -1,0 +1,2 @@
+# Set include_firmware=true before enabling proprietary firmware in build.conf.
+firmware-linux-free

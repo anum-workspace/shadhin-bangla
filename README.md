@@ -1,0 +1,65 @@
+# Shadhin Bangla OS
+
+Shadhin Bangla OS is a planned minimal Linux distribution based on Debian 12
+Bookworm and XFCE4. Its initial target is amd64 desktop, low-resource, and edge
+hardware. BIOS and UEFI installation, Debian Installer, GRUB, ext4, X11, and
+systemd are project targets.
+
+## Current status
+
+Phase 1 is implemented: repository structure, build configuration, package
+lists, a Bash build library, dependency installation, release metadata
+download, configuration validation, Make targets, static verification, and
+Phase 1 tests.
+
+Root filesystem construction starts in Phase 2 and is not available yet.
+
+## Requirements
+
+- Debian 12 Bookworm on an amd64 build host
+- Internet access to official Debian repositories
+- sudo or direct root access for package installation and build stages
+- At least 25 GB free disk space
+- 8 GB RAM or more recommended
+
+## Quick start
+
+```bash
+make help
+make deps
+make configure
+make download
+make test
+make build
+```
+
+`make build` performs the complete Phase 1 build preparation. Later phases will
+continue the orchestration through root filesystem, desktop, installer, and ISO
+assembly.
+
+## Repository layout
+
+- `config/`: distribution, architecture, release, desktop, installer, and build
+  settings
+- `packages/`: minimal package and exclusion lists
+- `scripts/`: build and validation automation
+- `desktop/`, `branding/`, `system/`, `installer/`: target customization inputs
+- `docs/`: architecture and operating documentation
+- `build/`: generated, Git-ignored build state
+- `output/`: generated release artifacts
+
+No full root filesystem, package cache, or ISO is stored in this repository.
+
+## Source ownership
+
+Project scripts and configuration are owned by the Shadhin Bangla OS
+contributors. Debian packages, the Linux kernel, XFCE, Firefox ESR, Debian
+Installer, and other third-party components remain the property of their
+respective upstream projects and are distributed under their own licenses.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Build guide](docs/build-guide.md)
+- [Contributing](CONTRIBUTING.md)
+

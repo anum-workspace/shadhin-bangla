@@ -1,0 +1,14 @@
+xorg
+lightdm
+lightdm-gtk-greeter
+xfce4
+xfce4-terminal
+thunar
+thunar-archive-plugin
+xfce4-pulseaudio-plugin
+xfce4-notifyd
+xfce4-whiskermenu-plugin
+xfce4-panel
+xfce4-session
+xfce4-settings
+xfwm4
