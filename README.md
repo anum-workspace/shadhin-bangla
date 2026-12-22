@@ -12,7 +12,9 @@ lists, a Bash build library, dependency installation, release metadata
 download, configuration validation, Make targets, static verification, and
 Phase 1 tests.
 
-Root filesystem construction starts in Phase 2 and is not available yet.
+Phase 2 is implemented: a rerunnable debootstrap/chroot pipeline builds the
+minimal Bookworm root filesystem, mounts system pseudo-filesystems for package
+installation, writes a package manifest, and validates rootfs essentials.
 
 ## Requirements
 

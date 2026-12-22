@@ -16,9 +16,11 @@ main() {
 
   "$SCRIPT_DIR/download.sh"
   "$SCRIPT_DIR/configure.sh"
+  "$SCRIPT_DIR/build-rootfs.sh"
+  "$SCRIPT_DIR/test-rootfs.sh"
 
-  log "Phase 1 build preparation completed."
-  log "Root filesystem, desktop, installer, and ISO stages remain for later phases."
+  log "Phase 1 configuration and Phase 2 root filesystem build completed."
+  log "Desktop, installer, and ISO stages remain for later phases."
 }
 
 main "$@"

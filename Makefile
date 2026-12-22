@@ -7,7 +7,7 @@ help:
 	  '  make deps        Install Debian build dependencies' \
 	  '  make download    Refresh APT metadata and download release metadata' \
 	  '  make configure   Validate configuration and package lists' \
-	  '  make rootfs      Phase 2 target (not yet implemented)' \
+	  '  make rootfs      Build the Debian 12 minimal root filesystem' \
 	  '  make desktop     Phase 5 target (not yet implemented)' \
 	  '  make installer   Phase 6 target (not yet implemented)' \
 	  '  make iso         Phase 7 target (not yet implemented)' \
@@ -26,8 +26,7 @@ configure:
 	./scripts/configure.sh
 
 rootfs:
-	@printf '%s\n' 'Phase 2 not implemented. Run make configure to validate Phase 1.' >&2
-	@exit 2
+	./scripts/build-rootfs.sh
 
 desktop:
 	@printf '%s\n' 'Phase 5 not implemented. Run make configure to validate Phase 1.' >&2
@@ -43,7 +42,7 @@ iso:
 
 test:
 	./tests/build/test-phase1.sh
-	./scripts/verify.sh
+	./scripts/test-rootfs.sh
 
 verify:
 	./scripts/verify.sh

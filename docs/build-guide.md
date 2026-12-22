@@ -51,6 +51,27 @@ The command validates host, dependencies, disk space, configuration, package
 metadata, and generated build settings. It does not claim to produce an ISO
 before the later build phases are implemented.
 
+## Build the Phase 2 root filesystem
+
+```bash
+make rootfs
+```
+
+This must run on amd64 Debian 12 Bookworm with root or sudo access. The script:
+
+- creates `build/rootfs/` through debootstrap
+- configures official Debian Bookworm and security repositories
+- mounts `proc`, `sys`, and `dev` inside the root filesystem
+- installs the configured base, networking, and edge package lists
+- optionally installs firmware from `packages/firmware.txt`
+- writes `build/rootfs-packages.txt`
+- writes `build/rootfs-packages.sha256`
+- writes `build/rootfs-build-report.txt`
+
+Run `make test` for static Phase 1 checks and root filesystem validation. If
+`build/rootfs/.shadhin-rootfs-ready` does not exist, the rootfs test reports a
+clear skip rather than claiming the build succeeded.
+
 ## Clean
 
 ```bash
