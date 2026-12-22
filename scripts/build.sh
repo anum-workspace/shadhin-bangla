@@ -19,6 +19,8 @@ main() {
   "$SCRIPT_DIR/build-rootfs.sh"
   "$SCRIPT_DIR/test-rootfs.sh"
   "$SCRIPT_DIR/test-system.sh"
+  "$SCRIPT_DIR/build-desktop.sh"
+  "$SCRIPT_DIR/test-desktop.sh"
 
   log "Phase 1 configuration and Phase 2 root filesystem build completed."
   log "Desktop, installer, and ISO stages remain for later phases."

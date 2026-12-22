@@ -9,7 +9,7 @@ help:
 	  '  make configure   Validate configuration and package lists' \
 	  '  make rootfs      Build the Debian 12 minimal root filesystem' \
 	  '  make system      Apply base system, networking, and boot configuration' \
-	  '  make desktop     Phase 5 target (not yet implemented)' \
+	  '  make desktop     Install and configure XFCE4 desktop' \
 	  '  make installer   Phase 6 target (not yet implemented)' \
 	  '  make iso         Phase 7 target (not yet implemented)' \
 	  '  make test        Run available validation tests' \
@@ -33,8 +33,7 @@ system:
 	./scripts/configure-system.sh
 
 desktop:
-	@printf '%s\n' 'Phase 5 not implemented. Run make configure to validate Phase 1.' >&2
-	@exit 2
+	./scripts/build-desktop.sh
 
 installer:
 	@printf '%s\n' 'Phase 6 not implemented. Run make configure to validate Phase 1.' >&2
@@ -48,6 +47,7 @@ test:
 	./tests/build/test-phase1.sh
 	./scripts/test-rootfs.sh
 	./scripts/test-system.sh
+	./scripts/test-desktop.sh
 
 verify:
 	./scripts/verify.sh

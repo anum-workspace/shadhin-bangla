@@ -21,6 +21,10 @@ timezone, NetworkManager, sudo, USB udev, systemd, GRUB defaults, and initramfs
 configuration. Live hardware and ISO testing remain outside the source-only
 environment.
 
+Phase 4 is implemented: the root filesystem receives XFCE4, Xorg, LightDM, the
+Thunar/Terminal defaults, bottom taskbar XML, system tray, clock, Whisker
+menu, and per-user `/etc/skel` desktop configuration.
+
 ## Requirements
 
 - Debian 12 Bookworm on an amd64 build host

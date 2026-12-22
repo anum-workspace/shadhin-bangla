@@ -94,3 +94,16 @@ and `system/`. It configures NetworkManager as the default network service,
 enables systemd-sysv, generates locales, sets `Asia/Dhaka` as the default
 timezone, prepares GRUB defaults, creates the USB udev rule, and regenerates
 the initramfs.
+
+## Apply and test Phase 4 XFCE desktop
+
+After the root filesystem and Phase 3 system configuration exist:
+
+```bash
+make desktop
+make test
+```
+
+This installs the package list in `packages/desktop.txt` and copies native XFCE
+XFconf XML, LightDM settings, `/etc/skel` desktop shortcuts, and the desktop
+settings helper into the root filesystem.

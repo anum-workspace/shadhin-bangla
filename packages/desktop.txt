@@ -12,3 +12,5 @@ xfce4-panel
 xfce4-session
 xfce4-settings
 xfwm4
+adwaita-icon-theme
+desktop-base

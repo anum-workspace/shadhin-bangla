@@ -34,6 +34,10 @@ check "hostname source exists" test -f "$REPO_ROOT/system/hostname/hostname"
 check "NetworkManager source exists" test -f "$REPO_ROOT/system/network/NetworkManager.conf"
 check "sudo policy source exists" test -f "$REPO_ROOT/system/security/sudoers-shadhin"
 check "GRUB defaults source exists" test -f "$REPO_ROOT/system/defaults/grub"
+check "desktop configuration exists" test -f "$REPO_ROOT/config/desktop.conf"
+check "XFCE panel configuration exists" test -f "$REPO_ROOT/desktop/xfce/panel/xfce4-panel.xml"
+check "XFCE window manager configuration exists" test -f "$REPO_ROOT/desktop/xfce/window-manager/xfwm4.xml"
+check "desktop settings helper exists" test -f "$REPO_ROOT/scripts/apply-desktop-settings.sh"
 
 for script in "$REPO_ROOT"/scripts/*.sh; do
   check "Bash syntax: $(basename "$script")" bash -n "$script"

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Shadhin Bangla OS Desktop Settings
+Exec=/usr/local/bin/shadhin-desktop-settings
+X-GNOME-AutoRestart=false
+OnlyShowIn=XFCE;
