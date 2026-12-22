@@ -138,3 +138,15 @@ make test
 `make branding` installs `packages/browser.txt`, adds the SVG wallpaper and
 logo under `/usr/share`, sets target OS identity files, adds Firefox ESR
 desktop integration and privacy policies, and runs `update-grub`.
+
+## Apply and test Phase 6 Debian Installer customization
+
+```bash
+make installer
+make test
+```
+
+The installer payload is written to `build/installer/`. It contains the
+canonical preseed, manual partition recipe, GRUB boot definitions, optional
+installer configuration, and simple-cdd profile. The default preseed does not
+choose or erase a disk.

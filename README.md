@@ -30,6 +30,11 @@ list, target `/etc/os-release` and login banners are branded, XFCE receives a
 project wallpaper, the logo is installed, Firefox enterprise policies are
 applied, and GRUB branding fragments are generated.
 
+Phase 6 is implemented: Debian Installer customization includes a manual-only
+default preseed, ext4 partition guidance, EFI and BIOS GRUB boot definitions,
+a normal-user policy, and a simple-cdd profile. It does not perform or claim
+any destructive disk operation.
+
 ## Requirements
 
 - Debian 12 Bookworm on an amd64 build host

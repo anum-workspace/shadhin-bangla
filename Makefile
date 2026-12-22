@@ -11,7 +11,7 @@ help:
 	  '  make system      Apply base system, networking, and boot configuration' \
 	  '  make desktop     Install and configure XFCE4 desktop' \
 	  '  make branding    Install Firefox ESR and Shadhin branding' \
-	  '  make installer   Phase 6 target (not yet implemented)' \
+	  '  make installer   Build Debian Installer customization payload' \
 	  '  make iso         Phase 7 target (not yet implemented)' \
 	  '  make test        Run available validation tests' \
 	  '  make verify      Run static Phase 1 verification' \
@@ -40,8 +40,7 @@ branding:
 	./scripts/run-in-podman.sh ./scripts/build-branding.sh
 
 installer:
-	@printf '%s\n' 'Phase 6 not implemented. Run make configure to validate Phase 1.' >&2
-	@exit 2
+	./scripts/run-in-podman.sh ./scripts/build-installer.sh
 
 iso:
 	@printf '%s\n' 'Phase 7 not implemented. Run make configure to validate Phase 1.' >&2
@@ -53,6 +52,7 @@ test:
 	./scripts/test-system.sh
 	./scripts/test-desktop.sh
 	./scripts/test-branding.sh
+	./scripts/test-installer.sh
 
 verify:
 	./scripts/verify.sh

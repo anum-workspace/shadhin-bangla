@@ -23,6 +23,8 @@ main() {
   "$SCRIPT_DIR/test-desktop.sh"
   "$SCRIPT_DIR/build-branding.sh"
   "$SCRIPT_DIR/test-branding.sh"
+  "$SCRIPT_DIR/build-installer.sh"
+  "$SCRIPT_DIR/test-installer.sh"
 
   log "Phase 1 configuration and Phase 2 root filesystem build completed."
   log "Desktop, installer, and ISO stages remain for later phases."

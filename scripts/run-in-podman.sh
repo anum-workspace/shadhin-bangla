@@ -36,7 +36,7 @@ podman_args=(
 )
 
 case " $* " in
-  *" build-rootfs.sh "*|*" build.sh "*|*" configure-system.sh "*|*" build-desktop.sh "*|*" build-branding.sh "*)
+  *" build-rootfs.sh "*|*" build.sh "*|*" configure-system.sh "*|*" build-desktop.sh "*|*" build-branding.sh "*|*" build-installer.sh "*)
     podman_args+=(--volume shadhin-bangla-rootfs:/workspace/build/rootfs)
     ;;
 esac
