@@ -8,7 +8,7 @@ load_config
 
 if [[ ! -f "$BUILD_DIR/.system-phase3-ready" ]]; then
   log "SKIP: system validation - Phase 3 has not been applied."
-  log "Run 'make system' on amd64 Debian 12 Bookworm after building the rootfs."
+  log "Run 'make system'; it uses Podman when needed after the rootfs is built."
   exit 0
 fi
 
@@ -35,8 +35,8 @@ check "USB udev rule exists" test -f "$ROOTFS_DIR/etc/udev/rules.d/70-shadhin-us
 check "GRUB defaults exist" grep -q 'Shadhin Bangla OS' "$ROOTFS_DIR/etc/default/grub"
 check "initramfs tools installed" grep -q '^initramfs-tools[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "kernel package installed" grep -Eq '^linux-image-[^[:space:]]+[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
-check "GRUB PC installed" grep -q '^grub-pc[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
-check "GRUB EFI installed" grep -q '^grub-efi-amd64[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
+check "GRUB PC bin installed" grep -q '^grub-pc-bin[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
+check "GRUB EFI bin installed" grep -q '^grub-efi-amd64-bin[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "network manager installed" grep -q '^network-manager[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 
 ((fail == 0)) || die "One or more Phase 3 system tests failed."

@@ -8,7 +8,7 @@ load_config
 
 if [[ ! -f "$BUILD_DIR/.desktop-phase4-ready" ]]; then
   log "SKIP: desktop validation - Phase 4 has not been applied."
-  log "Run 'make desktop' on amd64 Debian 12 Bookworm after building the rootfs."
+  log "Run 'make desktop'; it uses Podman when needed after the rootfs is built."
   exit 0
 fi
 

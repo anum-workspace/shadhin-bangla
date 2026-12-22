@@ -80,8 +80,8 @@ run_as_root chmod 0755 \
   "$ROOTFS_DIR/etc/skel/Desktop/thunar.desktop" \
   "$ROOTFS_DIR/etc/skel/Desktop/xfce4-terminal.desktop"
 
-run_as_root chroot "$ROOTFS_DIR" /usr/sbin/systemctl set-default graphical.target
-run_as_root chroot "$ROOTFS_DIR" /usr/sbin/systemctl enable lightdm.service
+run_as_root chroot "$ROOTFS_DIR" /usr/bin/systemctl set-default graphical.target
+run_as_root chroot "$ROOTFS_DIR" /usr/bin/systemctl enable lightdm.service
 
 run_as_root chroot "$ROOTFS_DIR" /usr/bin/dpkg-query \
   -W '-f=${Package}\t${Version}\n' > "$BUILD_DIR/rootfs-packages.txt"

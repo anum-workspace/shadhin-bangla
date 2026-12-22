@@ -10,8 +10,9 @@ tzdata
 ca-certificates
 network-manager
 openssh-client
-grub-pc
-grub-efi-amd64
+grub-common
+grub-pc-bin
+grub-efi-amd64-bin
 linux-image-amd64
 initramfs-tools
 e2fsprogs

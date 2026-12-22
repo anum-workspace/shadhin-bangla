@@ -8,7 +8,7 @@ load_config
 
 if [[ ! -f "$ROOTFS_DIR/.shadhin-rootfs-ready" ]]; then
   log "SKIP: root filesystem validation - $ROOTFS_DIR is not built."
-  log "Run 'make rootfs' on amd64 Debian 12 Bookworm to build and test it."
+  log "Run 'make rootfs'; it uses Podman on non-Debian amd64 hosts."
   exit 0
 fi
 
@@ -30,8 +30,9 @@ check "rootfs apt exists" test -x "$ROOTFS_DIR/usr/bin/apt-get"
 check "systemd init binary exists" bash -c 'test -x "$1/usr/lib/systemd/systemd" || test -x "$1/lib/systemd/systemd"' _ "$ROOTFS_DIR"
 check "systemd-sysv is installed" grep -q '^systemd-sysv[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "Linux kernel package is installed" grep -Eq '^linux-image-[^[:space:]]+[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
-check "GRUB PC package is installed" grep -q '^grub-pc[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
-check "GRUB EFI package is installed" grep -q '^grub-efi-amd64[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
+check "GRUB common package is installed" grep -q '^grub-common[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
+check "GRUB PC bin package is installed" grep -q '^grub-pc-bin[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
+check "GRUB EFI bin package is installed" grep -q '^grub-efi-amd64-bin[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "NetworkManager is installed" grep -q '^network-manager[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "ext4 tools are installed" grep -q '^e2fsprogs[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "rootfs package manifest exists" test -s "$BUILD_DIR/rootfs-packages.txt"

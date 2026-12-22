@@ -8,7 +8,7 @@ load_config
 
 if [[ ! -f "$BUILD_DIR/.branding-phase5-ready" ]]; then
   log "SKIP: branding validation - Phase 5 has not been applied."
-  log "Run 'make branding' on amd64 Debian 12 Bookworm after building the rootfs."
+  log "Run 'make branding'; it uses Podman when needed after the desktop is built."
   exit 0
 fi
 

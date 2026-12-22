@@ -53,10 +53,10 @@ run_as_root chroot "$ROOTFS_DIR" /usr/sbin/locale-gen
 run_as_root chroot "$ROOTFS_DIR" /usr/sbin/update-locale \
   "LANG=$SYSTEM_DEFAULT_LOCALE"
 
-run_as_root chroot "$ROOTFS_DIR" /usr/sbin/systemctl enable NetworkManager.service
-run_as_root chroot "$ROOTFS_DIR" /usr/sbin/systemctl disable systemd-networkd.service || true
-run_as_root chroot "$ROOTFS_DIR" /usr/sbin/systemctl disable systemd-networkd-wait-online.service || true
-run_as_root chroot "$ROOTFS_DIR" /usr/sbin/systemctl enable systemd-resolved.service
+run_as_root chroot "$ROOTFS_DIR" /usr/bin/systemctl enable NetworkManager.service
+run_as_root chroot "$ROOTFS_DIR" /usr/bin/systemctl disable systemd-networkd.service || true
+run_as_root chroot "$ROOTFS_DIR" /usr/bin/systemctl disable systemd-networkd-wait-online.service || true
+run_as_root chroot "$ROOTFS_DIR" /usr/bin/systemctl enable systemd-resolved.service
 
 log "Generating initramfs for installed kernels..."
 run_as_root chroot "$ROOTFS_DIR" /usr/sbin/update-initramfs -u -k all

@@ -23,7 +23,7 @@ else
   podman_cmd=(sudo -A podman)
 fi
 
-"${podman_cmd[@]}" volume create shadhin-bangla-rootfs >/dev/null
+"${podman_cmd[@]}" volume create shadhin-bangla-rootfs >/dev/null 2>&1 || true
 
 podman_args=(
   run --rm
