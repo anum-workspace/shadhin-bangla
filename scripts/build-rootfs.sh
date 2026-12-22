@@ -23,7 +23,11 @@ cleanup_mounts() {
     run_as_root umount -l "$ROOTFS_DIR/sys" 2>/dev/null || true
   fi
 }
-trap cleanup_mounts EXIT
+cleanup_rootfs_build() {
+  restore_rootfs_resolver
+  cleanup_mounts
+}
+trap cleanup_rootfs_build EXIT
 
 mkdir -p "$BUILD_DIR" "$CACHE_DIR"
 if [[ -e "$ROOTFS_DIR" && ! -f "$ROOTFS_DIR/.shadhin-rootfs-ready" ]]; then
@@ -63,10 +67,7 @@ run_as_root mount --rbind /dev "$ROOTFS_DIR/dev"
 run_as_root mount --make-rslave "$ROOTFS_DIR/dev"
 run_as_root mount -t devpts devpts "$ROOTFS_DIR/dev/pts"
 MOUNTED=1
-
-if [[ -s /etc/resolv.conf ]]; then
-  run_as_root cp /etc/resolv.conf "$ROOTFS_DIR/etc/resolv.conf"
-fi
+prepare_rootfs_resolver
 
 package_args=()
 append_packages() {
@@ -108,17 +109,21 @@ run_as_root chroot "$ROOTFS_DIR" /usr/bin/dpkg-query \
 run_as_root touch "$ROOTFS_DIR/.shadhin-rootfs-ready"
 cleanup_mounts
 MOUNTED=0
+restore_rootfs_resolver
 trap - EXIT
 
-sha256sum "$BUILD_DIR/rootfs-packages.txt" > "$BUILD_DIR/rootfs-packages.sha256"
+(
+  cd "$BUILD_DIR"
+  sha256sum rootfs-packages.txt > rootfs-packages.sha256
+)
 cat > "$BUILD_DIR/rootfs-build-report.txt" <<EOF
 Project: $DISTRO_NAME
 Phase: 2 - minimal root filesystem
 Debian release: $DEBIAN_RELEASE
 Architecture: $DEB_ARCH
-Root filesystem: $ROOTFS_DIR
-Packages: $BUILD_DIR/rootfs-packages.txt
-Package checksum: $BUILD_DIR/rootfs-packages.sha256
+Root filesystem: build/rootfs
+Packages: build/rootfs-packages.txt
+Package checksum: build/rootfs-packages.sha256
 Firmware included: ${INCLUDE_FIRMWARE,,}
 EOF
 log "Minimal root filesystem created at $ROOTFS_DIR"

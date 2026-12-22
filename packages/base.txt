@@ -11,6 +11,7 @@ ca-certificates
 network-manager
 openssh-client
 grub-common
+grub2-common
 grub-pc-bin
 grub-efi-amd64-bin
 linux-image-amd64

@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-.PHONY: help deps download configure rootfs system desktop branding installer iso test verify clean build
+.PHONY: help deps download configure rootfs system desktop branding installer iso test verify checksums release usb-list usb-dry-run usb-write clean build
 
 help:
 	@printf '%s\n' \
@@ -15,6 +15,11 @@ help:
 	  '  make iso         Assemble the BIOS/UEFI install ISO' \
 	  '  make test        Run available validation tests' \
 	  '  make verify      Run static Phase 1 verification' \
+	  '  make checksums   Regenerate ISO checksum manifests' \
+	  '  make release     Prepare a verified release candidate' \
+	  '  make usb-list    List candidate USB devices (read-only)' \
+	  '  make usb-dry-run DEVICE=/dev/sdX  Validate a USB target without writing' \
+	  '  make usb-write DEVICE=/dev/sdX    Write ISO after explicit confirmation' \
 	  '  make clean       Remove generated build and output files' \
 	  '  make build       Run the complete build orchestration'
 
@@ -46,16 +51,28 @@ iso:
 	./scripts/run-in-podman.sh ./scripts/build-iso.sh
 
 test:
-	./tests/build/test-phase1.sh
-	./scripts/test-rootfs.sh
-	./scripts/test-system.sh
-	./scripts/test-desktop.sh
-	./scripts/test-branding.sh
-	./scripts/test-installer.sh
-	./scripts/test-iso.sh
+	./scripts/run-tests.sh
 
 verify:
 	./scripts/verify.sh
+
+checksums:
+	./scripts/generate-checksums.sh
+
+release: checksums
+	./scripts/prepare-release.sh
+	./scripts/generate-checksums.sh
+
+usb-list:
+	./scripts/write-usb.sh --list
+
+usb-dry-run:
+	@test -n "$(DEVICE)" || { echo 'Set DEVICE=/dev/<whole-disk>' >&2; exit 2; }
+	./scripts/write-usb.sh --dry-run "$(DEVICE)"
+
+usb-write:
+	@test -n "$(DEVICE)" || { echo 'Set DEVICE=/dev/<whole-disk>' >&2; exit 2; }
+	./scripts/write-usb.sh --write "$(DEVICE)"
 
 clean:
 	./scripts/clean.sh

@@ -15,7 +15,12 @@ for command in chroot mountpoint mount umount; do
 done
 
 mount_rootfs
-trap unmount_rootfs EXIT
+prepare_rootfs_resolver
+cleanup_desktop_build() {
+  restore_rootfs_resolver
+  unmount_rootfs
+}
+trap cleanup_desktop_build EXIT
 
 package_args=()
 append_packages() {
@@ -41,6 +46,7 @@ run_as_root chroot "$ROOTFS_DIR" /usr/bin/env \
 run_as_root mkdir -p \
   "$ROOTFS_DIR/etc/xdg/xfce4/xfconf/xfce-perchannel-xml" \
   "$ROOTFS_DIR/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
+  "$ROOTFS_DIR/etc/skel/.config/autostart" \
   "$ROOTFS_DIR/etc/skel/Desktop" \
   "$ROOTFS_DIR/etc/lightdm/lightdm.conf.d" \
   "$ROOTFS_DIR/usr/local/bin"
@@ -63,13 +69,7 @@ run_as_root chmod 0755 "$ROOTFS_DIR/usr/local/bin/shadhin-desktop-settings"
 run_as_root cp "$REPO_ROOT/desktop/autostart/shadhin-desktop-settings.desktop" \
   "$ROOTFS_DIR/etc/skel/.config/autostart/shadhin-desktop-settings.desktop"
 
-cat > "$BUILD_DIR/lightdm.conf.phase4" <<EOF
-[Seat:*]
-user-session=xfce
-greeter-session=lightdm-gtk-greeter
-autologin-session=xfce
-EOF
-run_as_root cp "$BUILD_DIR/lightdm.conf.phase4" \
+run_as_root cp "$REPO_ROOT/desktop/lightdm/50-shadhin.conf" \
   "$ROOTFS_DIR/etc/lightdm/lightdm.conf.d/50-shadhin.conf"
 
 run_as_root cp "$REPO_ROOT/desktop/xfce/shortcuts/thunar.desktop" \
@@ -85,7 +85,10 @@ run_as_root chroot "$ROOTFS_DIR" /usr/bin/systemctl enable lightdm.service
 
 run_as_root chroot "$ROOTFS_DIR" /usr/bin/dpkg-query \
   -W '-f=${Package}\t${Version}\n' > "$BUILD_DIR/rootfs-packages.txt"
-sha256sum "$BUILD_DIR/rootfs-packages.txt" > "$BUILD_DIR/rootfs-packages.sha256"
+(
+  cd "$BUILD_DIR"
+  sha256sum rootfs-packages.txt > rootfs-packages.sha256
+)
 touch "$BUILD_DIR/.desktop-phase4-ready"
 
 cat > "$BUILD_DIR/desktop-build-report.txt" <<EOF
@@ -99,5 +102,6 @@ Panel height: $PANEL_HEIGHT
 EOF
 
 unmount_rootfs
+restore_rootfs_resolver
 trap - EXIT
 log "Phase 4 XFCE desktop configuration applied to $ROOTFS_DIR"

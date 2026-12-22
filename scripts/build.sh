@@ -27,9 +27,9 @@ main() {
   "$SCRIPT_DIR/test-installer.sh"
   "$SCRIPT_DIR/build-iso.sh"
   "$SCRIPT_DIR/test-iso.sh"
+  "$SCRIPT_DIR/run-tests.sh"
 
-  log "Phase 1 configuration and Phase 2 root filesystem build completed."
-  log "Desktop, installer, and ISO stages remain for later phases."
+  log "Full build orchestration and Phase 8 validation completed."
 }
 
 main "$@"

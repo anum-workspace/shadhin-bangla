@@ -42,6 +42,7 @@ check "Firefox ESR package list exists" test -f "$REPO_ROOT/packages/browser.txt
 check "Firefox ESR is selected" grep -qx 'firefox-esr' "$REPO_ROOT/packages/browser.txt"
 check "branding logo exists" test -f "$REPO_ROOT/branding/logo/shadhin-bangla-os.svg"
 check "branding wallpaper exists" test -f "$REPO_ROOT/branding/wallpaper/shadhin-bangla-os.svg"
+check "installer target setup script exists" test -f "$REPO_ROOT/installer/scripts/configure-target.sh"
 
 for script in "$REPO_ROOT"/scripts/*.sh; do
   check "Bash syntax: $(basename "$script")" bash -n "$script"

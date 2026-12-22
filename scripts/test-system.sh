@@ -37,6 +37,7 @@ check "initramfs tools installed" grep -q '^initramfs-tools[[:space:]]' "$BUILD_
 check "kernel package installed" grep -Eq '^linux-image-[^[:space:]]+[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "GRUB PC bin installed" grep -q '^grub-pc-bin[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "GRUB EFI bin installed" grep -q '^grub-efi-amd64-bin[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
+check "GRUB update tools installed" grep -q '^grub2-common[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 check "network manager installed" grep -q '^network-manager[[:space:]]' "$BUILD_DIR/rootfs-packages.txt"
 
 ((fail == 0)) || die "One or more Phase 3 system tests failed."

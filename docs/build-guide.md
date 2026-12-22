@@ -161,3 +161,17 @@ make test
 `make iso` downloads a pinned Debian 12.11.0 amd64 netinst image, verifies its
 SHA-256 checksum, extracts it, injects `installer/preseed/preseed.cfg`, rebuilds
 the ISO for BIOS and UEFI, and writes artifacts to `output/`.
+
+## Phase 8 verification and release checksums
+
+```bash
+make verify
+make test
+make checksums
+```
+
+`make test` saves individual logs under `build/test-results/` and an overall
+report at `build/test-report.txt`. Tests identify runtime stages that have not
+been built as skipped rather than treating those skips as successful checks.
+`make checksums` regenerates and verifies ISO SHA-256/SHA-512 manifests and the
+release `output/SHA256SUMS` manifest.

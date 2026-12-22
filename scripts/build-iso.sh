@@ -6,7 +6,7 @@ source "$SCRIPT_DIR/common.sh"
 
 load_config
 
-for command in curl sha256sum xorriso isohybrid grub-mkrescue; do
+for command in curl sha256sum xorriso grub-mkrescue; do
   require_command "$command"
 done
 
@@ -38,6 +38,15 @@ if [[ -f "$REPO_ROOT/installer/preseed/preseed.cfg" ]]; then
   cp "$REPO_ROOT/installer/preseed/preseed.cfg" "$iso_tree/preseed.cfg"
 fi
 
+mkdir -p "$iso_tree/shadhin"
+for asset_dir in branding desktop system; do
+  cp -a "$REPO_ROOT/$asset_dir" "$iso_tree/shadhin/"
+done
+mkdir -p "$iso_tree/shadhin/installer/scripts" "$iso_tree/shadhin/scripts"
+cp "$REPO_ROOT/installer/scripts/"*.sh "$iso_tree/shadhin/installer/scripts/"
+cp "$REPO_ROOT/scripts/apply-desktop-settings.sh" "$iso_tree/shadhin/scripts/"
+chmod 0755 "$iso_tree/shadhin/installer/scripts/"*.sh
+
 if [[ -f "$iso_tree/isolinux/isolinux.cfg" ]]; then
   cat > "$iso_tree/isolinux/extra.cfg" <<'EOF'
 label shadhin
@@ -58,7 +67,7 @@ EOF
   cat "$iso_tree/boot/grub/10-shadhin.cfg" >> "$iso_tree/boot/grub/grub.cfg"
 fi
 
-cp "$REPO_ROOT/branding/boot/issue" "$iso_tree/README.txt" 2>/dev/null || true
+cp "$REPO_ROOT/branding/boot/issue" "$iso_tree/README.txt"
 
 efi_img="$iso_tree/boot/grub/efi.img"
 isolinux_bin="$iso_tree/isolinux/isolinux.bin"
@@ -89,8 +98,6 @@ else
   grub-mkrescue -o "$output_iso" "$iso_tree"
 fi
 
-isohybrid --partok "$output_iso" 2>/dev/null || true
-
 (
   cd "$OUTPUT_DIR"
   sha256sum "$ISO_NAME" > "$ISO_NAME.sha256"
@@ -107,6 +114,7 @@ Architecture: amd64
 BIOS boot: isolinux
 UEFI boot: EFI boot image
 Preseed: included
+Installed-system customization: Shadhin OS branding, XFCE defaults, network, locale, and GRUB
 ISO SHA256: output/$ISO_NAME.sha256
 ISO SHA512: output/$ISO_NAME.sha512
 EOF

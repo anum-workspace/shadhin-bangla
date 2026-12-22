@@ -15,7 +15,12 @@ for command in chroot mountpoint mount umount; do
 done
 
 mount_rootfs
-trap unmount_rootfs EXIT
+prepare_rootfs_resolver
+cleanup_branding_build() {
+  restore_rootfs_resolver
+  unmount_rootfs
+}
+trap cleanup_branding_build EXIT
 
 package_args=()
 while IFS= read -r line || [[ -n "$line" ]]; do
@@ -38,6 +43,7 @@ run_as_root mkdir -p \
   "$ROOTFS_DIR/usr/share/pixmaps" \
   "$ROOTFS_DIR/etc/firefox/policies" \
   "$ROOTFS_DIR/etc/grub.d" \
+  "$ROOTFS_DIR/boot/grub" \
   "$ROOTFS_DIR/etc/skel/Desktop"
 
 run_as_root cp "$REPO_ROOT/branding/wallpaper/shadhin-bangla-os.svg" \
@@ -59,18 +65,7 @@ run_as_root cp "$REPO_ROOT/branding/installer/firefox.desktop" \
 run_as_root chmod 0755 \
   "$ROOTFS_DIR/etc/skel/Desktop/firefox-esr.desktop"
 
-cat > "$BUILD_DIR/firefox-policies.json" <<'EOF'
-{
-  "policies": {
-    "DisableTelemetry": true,
-    "DisableFirefoxStudies": true,
-    "DisablePocket": true,
-    "DontCheckDefaultBrowser": true,
-    "OfferToSaveLogins": false
-  }
-}
-EOF
-run_as_root cp "$BUILD_DIR/firefox-policies.json" \
+run_as_root cp "$REPO_ROOT/branding/installer/firefox-policies.json" \
   "$ROOTFS_DIR/etc/firefox/policies/policies.json"
 
 run_as_root cp "$REPO_ROOT/branding/grub/shadhin-bangla-os-grub.cfg" \
@@ -82,7 +77,10 @@ run_as_root chroot "$ROOTFS_DIR" /usr/sbin/update-grub
 
 run_as_root chroot "$ROOTFS_DIR" /usr/bin/dpkg-query \
   -W '-f=${Package}\t${Version}\n' > "$BUILD_DIR/rootfs-packages.txt"
-sha256sum "$BUILD_DIR/rootfs-packages.txt" > "$BUILD_DIR/rootfs-packages.sha256"
+(
+  cd "$BUILD_DIR"
+  sha256sum rootfs-packages.txt > rootfs-packages.sha256
+)
 touch "$BUILD_DIR/.branding-phase5-ready"
 
 cat > "$BUILD_DIR/branding-build-report.txt" <<EOF
@@ -95,5 +93,6 @@ Target identity: $DISTRO_PRETTY
 EOF
 
 unmount_rootfs
+restore_rootfs_resolver
 trap - EXIT
 log "Phase 5 Firefox ESR and branding applied to $ROOTFS_DIR"

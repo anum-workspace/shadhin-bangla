@@ -63,7 +63,10 @@ run_as_root chroot "$ROOTFS_DIR" /usr/sbin/update-initramfs -u -k all
 
 run_as_root chroot "$ROOTFS_DIR" /usr/bin/dpkg-query \
   -W '-f=${Package}\t${Version}\n' > "$BUILD_DIR/rootfs-packages.txt"
-sha256sum "$BUILD_DIR/rootfs-packages.txt" > "$BUILD_DIR/rootfs-packages.sha256"
+(
+  cd "$BUILD_DIR"
+  sha256sum rootfs-packages.txt > rootfs-packages.sha256
+)
 
 cat > "$BUILD_DIR/system-build-report.txt" <<EOF
 Project: $DISTRO_NAME

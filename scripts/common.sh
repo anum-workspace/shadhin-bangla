@@ -121,3 +121,28 @@ unmount_rootfs() {
   run_as_root umount -l "$ROOTFS_DIR/sys" 2>/dev/null || true
 }
 
+ROOTFS_RESOLV_BACKUP=""
+prepare_rootfs_resolver() {
+  local resolver="$ROOTFS_DIR/etc/resolv.conf"
+  [[ -e "$resolver" || -L "$resolver" ]] ||
+    die "Root filesystem resolver is missing: $resolver"
+  ROOTFS_RESOLV_BACKUP="$(mktemp "$BUILD_DIR/.resolv.conf.XXXXXX")"
+  run_as_root cp -a "$resolver" "$ROOTFS_RESOLV_BACKUP"
+
+  local host_resolver="/etc/resolv.conf"
+  if [[ -s /run/systemd/resolve/resolv.conf ]]; then
+    host_resolver="/run/systemd/resolve/resolv.conf"
+  fi
+  run_as_root rm -f -- "$resolver"
+  run_as_root cp "$host_resolver" "$resolver"
+}
+
+restore_rootfs_resolver() {
+  [[ -n "$ROOTFS_RESOLV_BACKUP" ]] || return 0
+  local resolver="$ROOTFS_DIR/etc/resolv.conf"
+  run_as_root rm -f -- "$resolver"
+  run_as_root cp -a "$ROOTFS_RESOLV_BACKUP" "$resolver"
+  run_as_root rm -f -- "$ROOTFS_RESOLV_BACKUP"
+  ROOTFS_RESOLV_BACKUP=""
+}
+

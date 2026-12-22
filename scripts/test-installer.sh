@@ -39,6 +39,9 @@ check "preseed has no automatic disk selection" bash -c '! grep -Eq '"'"'partman
 check "preseed has no destructive erase command" bash -c '! grep -Eq '"'"'(mkfs|dd)[[:space:]]'"'"' "$1"' _ "$payload/preseed/preseed.cfg"
 check "installer package list has XFCE" grep -qx 'xfce4' "$payload/simple-cdd-profiles/shadhin.packages"
 check "installer package list has Firefox ESR" grep -qx 'firefox-esr' "$payload/simple-cdd-profiles/shadhin.packages"
+check "installer target setup script exists" test -f "$REPO_ROOT/installer/scripts/configure-target.sh"
+check "preseed applies Shadhin target configuration" grep -q 'configure-target.sh' "$payload/preseed/preseed.cfg"
+check "installer package list includes sudo" grep -qx 'sudo' "$payload/simple-cdd-profiles/shadhin.packages"
 check "installer package list has GRUB PC bin" grep -qx 'grub-pc-bin' "$payload/simple-cdd-profiles/shadhin.packages"
 check "installer package list has GRUB EFI bin" grep -qx 'grub-efi-amd64-bin' "$payload/simple-cdd-profiles/shadhin.packages"
 

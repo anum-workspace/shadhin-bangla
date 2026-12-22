@@ -39,6 +39,17 @@ Phase 7 assembles a pinned Debian 12.11.0 amd64 netinst ISO, adds the Shadhin
 preseed and boot entries, and writes hybrid BIOS/UEFI output plus SHA-256,
 SHA-512, and build-report files.
 
+Phase 8 provides host-independent static verification, package and ISO
+validation, BIOS/UEFI QEMU smoke tests when available, checksum regeneration,
+per-test logs, and a consolidated report at `build/test-report.txt`.
+The ISO preseed invokes an installer target-configuration script so the
+installed target receives the project OS identity, XFCE defaults, wallpaper,
+network settings, and GRUB configuration.
+
+Phase 9 provides a verified release-candidate manifest and guarded USB writing
+tools. Release preparation does not tag or publish. USB writing requires an
+explicit whole-device path and confirmation.
+
 ## Requirements
 
 - Debian 12 Bookworm on an amd64 build host
@@ -61,6 +72,23 @@ make download
 make test
 make build
 ```
+
+Prepare a release candidate after the build and tests pass:
+
+```bash
+make release
+```
+
+List USB devices and write an image only after confirming the exact target:
+
+```bash
+make usb-list
+make usb-dry-run DEVICE=/dev/sdX
+make usb-write DEVICE=/dev/sdX
+```
+
+Replace `/dev/sdX` with the verified removable whole-disk device. Writing
+erases its existing contents.
 
 `make build` performs the complete Phase 1 build preparation. Later phases will
 continue the orchestration through root filesystem, desktop, installer, and ISO

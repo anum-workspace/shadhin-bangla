@@ -38,6 +38,8 @@ xfce4-terminal
 thunar
 lightdm
 firefox-esr
+sudo
+grub2-common
 EOF
 
 cat > "$BUILD_DIR/installer/simple-cdd-profiles/shadhin.description" <<EOF

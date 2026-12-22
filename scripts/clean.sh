@@ -33,6 +33,9 @@ rm -f -- "$BUILD_DIR/.installer-phase6-ready"
 rm -rf -- "$BUILD_DIR/installer"
 rm -f -- "$BUILD_DIR/.iso-phase7-ready"
 rm -rf -- "$BUILD_DIR/iso"
+rm -rf -- "$BUILD_DIR/test-results"
+rm -f -- "$BUILD_DIR/test-report.txt"
+rm -f -- "$BUILD_DIR/test-report.txt.sha256"
 
 if [[ -d "$OUTPUT_DIR" ]]; then
   find "$OUTPUT_DIR" -mindepth 1 -maxdepth 1 \
